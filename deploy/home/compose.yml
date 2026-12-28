@@ -125,9 +125,9 @@ services:
     deploy:
       resources:
         limits:
-          # 실측 idle ~45MiB. UI 렌더링만 담당하고 추론은 api 컨테이너로 위임하므로 변동폭이
-          # 작다(home-infra#9).
-          memory: 512M
+          # 기동 직후 idle 은 ~45MiB 지만 장기 가동 시 늘어난다 — 32일 가동 실측 468MiB,
+          # 512M 상한 도달 152회(OOM 종료 0회, 2026-12-28). 여유를 두고 1G 로 잡는다.
+          memory: 1G
 
     # 디스크 상한(luma200ok/home-infra#16) — 호스트에 /etc/docker/daemon.json 이 없어
     # json-file 이 **무제한**으로 쌓이는 상태다(2026-08-23 실측). restart: unless-stopped 와
